@@ -1,13 +1,52 @@
 {% extends "base.html" %}
-{% block title %}Mis Cultivos{% endblock title %}Mis Cultivos
+{% block title %}Mis Cultivos{% endblock title %}
 {% block content %}
-    <h1 class = 'mb-4'>Mis Cultivos</h1>
-    <ul class = 'list-group'> 
-        {% for cultivo in cultivos %}
-            <li class='list-group-item'>{{cultivo}} </li>
-        {% empty %}
-            <li class='list-group-item'>No hay cultivos que mostrar</li>
-        {% endfor %}
-        
-    </ul>
+
+    <h1 class="mb-4">Mis Cultivos</h1>
+
+    <h2>Filtro de cultivos</h2>
+    <form class="mb-4" method="get">
+        <div class="row g-2">
+            <div class="col-md-6">
+              <input type="text" class="form-control" name="nombre" 
+              placeholder="Buscar por nombre" value="{{ request.GET.nombre }}">
+            </div>
+            <div class="col-md-4">
+              <select name="tipo" class="form-select">
+                <option value="">--Tipo de cultivo--</option>
+                <option value="hoja" {% if request.GET.tipo == 'hoja' %}selected{% endif %}>Hoja</option>
+                <option value="fruto" {% if request.GET.tipo == 'fruto' %}selected{% endif %}>Fruto</option>
+                <option value="raiz" {% if request.GET.tipo == 'raiz' %}selected{% endif %}>Raíz</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-primary w-100">Filtrar</button>    
+            </div>
+        </div>
+    </form>
+
+    <h2>Lista de cultivos</h2>
+    {% if cultivos %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Fecha de siembra</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cultivo in cultivos %}
+                    <tr>
+                        <td>{{ cultivo.nombre }}</td>
+                        <td>{{ cultivo.tipo }}</td>
+                        <td>{{ cultivo.fecha_siembra }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No se encontraron cultivos.</p>
+    {% endif %}
+
 {% endblock content %}

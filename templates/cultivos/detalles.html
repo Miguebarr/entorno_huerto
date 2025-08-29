@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Detalle de {{nombre}} {%endblock%}
+{%block content%}
+<h2>Cultivo {{nombre}}</h2>
+<p><strong>Tipo:</strong> {{tipo}}</p>
+<p><strong>Descripción:</strong> {{descripcion}}</p>
+<p><strong>Fecha de siembra:</strong> {{fecha_siembra}}</p>
+<p><strong>Fecha de cosecha:</strong> {{fecha_cosecha}}</p>
+
+<a href="{% url 'lista_cultivos' %}" class="btn btn-secondary">Volver al Listado</a>
+{%endblock%}
